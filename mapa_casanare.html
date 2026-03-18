@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_8b9fa020be1c9bf414a11de446548499 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                top: 10px; left: 60px; width: 420px; 
+                background-color: white; 
+                border: 3px solid #3498db;
+                border-radius: 10px;
+                padding: 15px;
+                z-index: 9999;
+                font-family: Arial, sans-serif;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        <h2 style="margin: 0; color: #2c3e50; font-size: 18px;">
+            🗺️ MAPA DE USUARIOS - CASANARE
+        </h2>
+        <p style="margin: 8px 0 0 0; font-size: 13px; color: #7f8c8d;">
+            <b>Pacientes Fundacion Cuerpo En Movimiento</b><br>
+        </p>
+        <p style="margin: 5px 0 0 0; font-size: 11px; color: #95a5a6;">
+            Haga clic en cada municipio para ver detalles de poblacion y riesgo.
+        </p>
+    </div>
+    
+    
+    <div style="position: fixed; 
+                top: 110px; left: 60px; width: 220px; 
+                background-color: white; 
+                border: 2px solid #27ae60;
+                border-radius: 10px;
+                padding: 10px;
+                z-index: 9999;
+                font-family: Arial, sans-serif;
+                font-size: 12px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+        <h4 style="margin: 0 0 8px 0; color: #27ae60;">📊 TOTALES DEPARTAMENTO</h4>
+        <p style="margin: 3px 0;"><b>👥 Usuarios:</b> 14,113</p>
+        <p style="margin: 3px 0; color: #2980b9;"><b>📋 Total Citas:</b> 3,391</p>
+        <hr style="margin: 8px 0; border: 1px solid #bdc3c7;">
+        <p style="margin: 3px 0; font-weight: bold; color: #16a085;">🌍 Por Zona:</p>
+        <p style="margin: 3px 0;">🌾 Rural: 8,933 (63%)</p>
+        <p style="margin: 3px 0;">🏙️ Urbano: 4,876 (35%)</p>
+        <hr style="margin: 8px 0; border: 1px solid #bdc3c7;">
+        <p style="margin: 3px 0; font-weight: bold; color: #9b59b6;">🏥 Por Riesgo RIA:</p>
+        <p style="margin: 3px 0;">🟢 R. Bajo: 7,749</p>
+        <p style="margin: 3px 0;">🟡 R. Moderado: 4,882</p>
+        <p style="margin: 3px 0;">🔴 R. Alto: 1,482</p>
+    </div>
+    
+    
+    <div style="position: fixed; 
+                bottom: 30px; right: 30px; 
+                width: 200px;
+                background-color: white; 
+                border: 2px solid #9b59b6;
+                border-radius: 10px;
+                padding: 12px;
+                z-index: 9999;
+                font-family: Arial, sans-serif;
+                font-size: 12px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+        <h4 style="margin: 0 0 8px 0; color: #9b59b6;">📌 LEYENDA</h4>
+        <p style="margin: 4px 0;"><span style="color: #27ae60; font-size: 18px;">●</span> Riesgo Bajo predominante</p>
+        <p style="margin: 4px 0;"><span style="color: #f39c12; font-size: 18px;">●</span> Riesgo Moderado &gt;35%</p>
+        <p style="margin: 4px 0;"><span style="color: #e74c3c; font-size: 18px;">●</span> Riesgo Alto &gt;10%</p>
+        <hr style="margin: 8px 0; border: 1px solid #bdc3c7;">
+        <p style="margin: 4px 0; font-size: 11px; color: #7f8c8d;">
+            ⭕ El tamaño del círculo indica<br>la cantidad de usuarios
+        </p>
+    </div>
+    
+    
+            <div class="folium-map" id="map_8b9fa020be1c9bf414a11de446548499" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_8b9fa020be1c9bf414a11de446548499 = L.map(
+                "map_8b9fa020be1c9bf414a11de446548499",
+                {
+                    center: [5.35, -72.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6c93e968f823e5b7f6301f5f36ab59e9 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6c93e968f823e5b7f6301f5f36ab59e9.addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+            var circle_marker_f772d1a31b9dda3c4c9bf9e9fbe9a535 = L.circleMarker(
+                [5.3378, -72.3959],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 45.0, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_474e72610c10c5c2846ce066dc5dd208 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_89dcc31ad49b7accd9d65194c192a8bc = $(`<div id="html_89dcc31ad49b7accd9d65194c192a8bc" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #f39c12; padding-bottom: 8px; text-align: center;">                 📍 YOPAL             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>4,651</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>2,855</b></td>                     <td style="text-align: right; padding: 4px;">(61%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>1,770</b></td>                     <td style="text-align: right; padding: 4px;">(38%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">1,409</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>2,665</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(57.3%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>1,814</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(39.0%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>172</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(3.7%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_474e72610c10c5c2846ce066dc5dd208.setContent(html_89dcc31ad49b7accd9d65194c192a8bc);
+            
+        
+
+        circle_marker_f772d1a31b9dda3c4c9bf9e9fbe9a535.bindPopup(popup_474e72610c10c5c2846ce066dc5dd208)
+        ;
+
+        
+    
+    
+            circle_marker_f772d1a31b9dda3c4c9bf9e9fbe9a535.bindTooltip(
+                `<div>
+                     <b>YOPAL</b><br>👥 4,651 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3fb6ee457fbf485b8d35c96b0d6997d0 = L.circleMarker(
+                [5.1719, -72.5544],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_46e799aafae415401c1b7aff87e7298f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4d8e2cfa532e101b73fd00f354f4e0df = $(`<div id="html_4d8e2cfa532e101b73fd00f354f4e0df" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #f39c12; padding-bottom: 8px; text-align: center;">                 📍 AGUAZUL             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>1,240</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>770</b></td>                     <td style="text-align: right; padding: 4px;">(62%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>465</b></td>                     <td style="text-align: right; padding: 4px;">(38%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">247</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>627</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(50.6%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>578</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(46.6%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>35</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(2.8%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_46e799aafae415401c1b7aff87e7298f.setContent(html_4d8e2cfa532e101b73fd00f354f4e0df);
+            
+        
+
+        circle_marker_3fb6ee457fbf485b8d35c96b0d6997d0.bindPopup(popup_46e799aafae415401c1b7aff87e7298f)
+        ;
+
+        
+    
+    
+            circle_marker_3fb6ee457fbf485b8d35c96b0d6997d0.bindTooltip(
+                `<div>
+                     <b>AGUAZUL</b><br>👥 1,240 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f2858e529963ec0e2964d98a724c16c = L.circleMarker(
+                [5.1833, -72.8833],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_a6907f9fc10b5f2d4ce8d7762cb4ee04 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_40b9b19743a6e575c4ebc2e9c5d09b9f = $(`<div id="html_40b9b19743a6e575c4ebc2e9c5d09b9f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #f39c12; padding-bottom: 8px; text-align: center;">                 📍 CHÁMEZA             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>193</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>159</b></td>                     <td style="text-align: right; padding: 4px;">(82%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>34</b></td>                     <td style="text-align: right; padding: 4px;">(18%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">100</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>116</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(60.1%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>69</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(35.8%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>8</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(4.1%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_a6907f9fc10b5f2d4ce8d7762cb4ee04.setContent(html_40b9b19743a6e575c4ebc2e9c5d09b9f);
+            
+        
+
+        circle_marker_0f2858e529963ec0e2964d98a724c16c.bindPopup(popup_a6907f9fc10b5f2d4ce8d7762cb4ee04)
+        ;
+
+        
+    
+    
+            circle_marker_0f2858e529963ec0e2964d98a724c16c.bindTooltip(
+                `<div>
+                     <b>CHÁMEZA</b><br>👥 193 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d88ddeb8d9aa677623da09f47db7f56e = L.circleMarker(
+                [6.1542, -71.7625],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_4f6df71c3d2bc0ef3f0fb964cb65d317 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5b150f68a7f18d63f710514edd312a0c = $(`<div id="html_5b150f68a7f18d63f710514edd312a0c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #f39c12; padding-bottom: 8px; text-align: center;">                 📍 HATO COROZAL             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>424</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>355</b></td>                     <td style="text-align: right; padding: 4px;">(84%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>66</b></td>                     <td style="text-align: right; padding: 4px;">(16%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">121</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>243</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(57.3%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>164</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(38.7%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>17</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(4.0%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_4f6df71c3d2bc0ef3f0fb964cb65d317.setContent(html_5b150f68a7f18d63f710514edd312a0c);
+            
+        
+
+        circle_marker_d88ddeb8d9aa677623da09f47db7f56e.bindPopup(popup_4f6df71c3d2bc0ef3f0fb964cb65d317)
+        ;
+
+        
+    
+    
+            circle_marker_d88ddeb8d9aa677623da09f47db7f56e.bindTooltip(
+                `<div>
+                     <b>HATO COROZAL</b><br>👥 424 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_896a847c3a428660896ebd063793fb74 = L.circleMarker(
+                [6.1333, -72.35],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_e681b71854bc86b88e02fbbdc62f0b27 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ee6742ae9dd41e93924bd3a17a13ca27 = $(`<div id="html_ee6742ae9dd41e93924bd3a17a13ca27" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #27ae60; padding-bottom: 8px; text-align: center;">                 📍 LA SALINA             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>69</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>53</b></td>                     <td style="text-align: right; padding: 4px;">(77%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>16</b></td>                     <td style="text-align: right; padding: 4px;">(23%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">40</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>42</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(60.9%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>22</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(31.9%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>5</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(7.2%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_e681b71854bc86b88e02fbbdc62f0b27.setContent(html_ee6742ae9dd41e93924bd3a17a13ca27);
+            
+        
+
+        circle_marker_896a847c3a428660896ebd063793fb74.bindPopup(popup_e681b71854bc86b88e02fbbdc62f0b27)
+        ;
+
+        
+    
+    
+            circle_marker_896a847c3a428660896ebd063793fb74.bindTooltip(
+                `<div>
+                     <b>LA SALINA</b><br>👥 69 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba89fc6bc51550e67d96b311f847762e = L.circleMarker(
+                [4.8167, -72.2833],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_e3563926db7c8ef1b2a27a2699cbe221 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2296667ce28cc35a83e570efbd862d70 = $(`<div id="html_2296667ce28cc35a83e570efbd862d70" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #f39c12; padding-bottom: 8px; text-align: center;">                 📍 MANÍ             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>501</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>297</b></td>                     <td style="text-align: right; padding: 4px;">(59%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>202</b></td>                     <td style="text-align: right; padding: 4px;">(40%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">92</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>261</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(52.1%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>220</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(43.9%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>20</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(4.0%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_e3563926db7c8ef1b2a27a2699cbe221.setContent(html_2296667ce28cc35a83e570efbd862d70);
+            
+        
+
+        circle_marker_ba89fc6bc51550e67d96b311f847762e.bindPopup(popup_e3563926db7c8ef1b2a27a2699cbe221)
+        ;
+
+        
+    
+    
+            circle_marker_ba89fc6bc51550e67d96b311f847762e.bindTooltip(
+                `<div>
+                     <b>MANÍ</b><br>👥 501 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa93861500806988aa4482b58e8a360d = L.circleMarker(
+                [4.8833, -72.8833],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_62a835e8509da305b9a7320f99dcdbb4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d1790f354f7267796a96c86ff27ff455 = $(`<div id="html_d1790f354f7267796a96c86ff27ff455" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #e74c3c; padding-bottom: 8px; text-align: center;">                 📍 MONTERREY             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>942</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>680</b></td>                     <td style="text-align: right; padding: 4px;">(72%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>208</b></td>                     <td style="text-align: right; padding: 4px;">(22%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">98</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>550</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(58.4%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>219</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(23.2%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>173</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(18.4%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_62a835e8509da305b9a7320f99dcdbb4.setContent(html_d1790f354f7267796a96c86ff27ff455);
+            
+        
+
+        circle_marker_fa93861500806988aa4482b58e8a360d.bindPopup(popup_62a835e8509da305b9a7320f99dcdbb4)
+        ;
+
+        
+    
+    
+            circle_marker_fa93861500806988aa4482b58e8a360d.bindTooltip(
+                `<div>
+                     <b>MONTERREY</b><br>👥 942 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_899942b8aa5b84650bc62368814d1262 = L.circleMarker(
+                [5.6333, -72.2],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_cff80af93a3599f350bac2010dc50b81 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6eb22d96e44b572f4bf6d8a0aa609526 = $(`<div id="html_6eb22d96e44b572f4bf6d8a0aa609526" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #27ae60; padding-bottom: 8px; text-align: center;">                 📍 NUNCHÍA             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>331</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>260</b></td>                     <td style="text-align: right; padding: 4px;">(79%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>69</b></td>                     <td style="text-align: right; padding: 4px;">(21%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">65</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>216</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(65.3%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>107</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(32.3%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>8</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(2.4%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_cff80af93a3599f350bac2010dc50b81.setContent(html_6eb22d96e44b572f4bf6d8a0aa609526);
+            
+        
+
+        circle_marker_899942b8aa5b84650bc62368814d1262.bindPopup(popup_cff80af93a3599f350bac2010dc50b81)
+        ;
+
+        
+    
+    
+            circle_marker_899942b8aa5b84650bc62368814d1262.bindTooltip(
+                `<div>
+                     <b>NUNCHÍA</b><br>👥 331 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2d804c64cdf8579f77976c6922f4b06d = L.circleMarker(
+                [4.7917, -71.3389],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_d776a9b14442bf5d05c8527ba76e0e37 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0010b0603d42bc5acecbd6681d6466a4 = $(`<div id="html_0010b0603d42bc5acecbd6681d6466a4" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #f39c12; padding-bottom: 8px; text-align: center;">                 📍 OROCUÉ             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>311</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>224</b></td>                     <td style="text-align: right; padding: 4px;">(72%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>85</b></td>                     <td style="text-align: right; padding: 4px;">(27%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">84</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>191</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(61.4%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>112</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(36.0%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>8</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(2.6%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_d776a9b14442bf5d05c8527ba76e0e37.setContent(html_0010b0603d42bc5acecbd6681d6466a4);
+            
+        
+
+        circle_marker_2d804c64cdf8579f77976c6922f4b06d.bindPopup(popup_d776a9b14442bf5d05c8527ba76e0e37)
+        ;
+
+        
+    
+    
+            circle_marker_2d804c64cdf8579f77976c6922f4b06d.bindTooltip(
+                `<div>
+                     <b>OROCUÉ</b><br>👥 311 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a498a4f503d7fd05503e9139af9fc31d = L.circleMarker(
+                [5.8833, -71.8917],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.680928832509139, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_26a4653f37c445f5b93898dae792629e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_787e0589cc0363701b2d515baefb48d1 = $(`<div id="html_787e0589cc0363701b2d515baefb48d1" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #f39c12; padding-bottom: 8px; text-align: center;">                 📍 PAZ DE ARIPORO             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>1,414</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>881</b></td>                     <td style="text-align: right; padding: 4px;">(62%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>523</b></td>                     <td style="text-align: right; padding: 4px;">(37%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">191</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>867</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(61.3%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>506</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(35.8%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>41</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(2.9%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_26a4653f37c445f5b93898dae792629e.setContent(html_787e0589cc0363701b2d515baefb48d1);
+            
+        
+
+        circle_marker_a498a4f503d7fd05503e9139af9fc31d.bindPopup(popup_26a4653f37c445f5b93898dae792629e)
+        ;
+
+        
+    
+    
+            circle_marker_a498a4f503d7fd05503e9139af9fc31d.bindTooltip(
+                `<div>
+                     <b>PAZ DE ARIPORO</b><br>👥 1,414 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ee4f293b10be4d008c7d4c6edf76d2a5 = L.circleMarker(
+                [5.7333, -71.9833],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_eb46741cae2685a4bb0fd44e7400a320 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4c987a379d721bb190a5969a511277a4 = $(`<div id="html_4c987a379d721bb190a5969a511277a4" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #f39c12; padding-bottom: 8px; text-align: center;">                 📍 PORE             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>367</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>249</b></td>                     <td style="text-align: right; padding: 4px;">(68%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>118</b></td>                     <td style="text-align: right; padding: 4px;">(32%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">113</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>189</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(51.5%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>168</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(45.8%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>10</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(2.7%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_eb46741cae2685a4bb0fd44e7400a320.setContent(html_4c987a379d721bb190a5969a511277a4);
+            
+        
+
+        circle_marker_ee4f293b10be4d008c7d4c6edf76d2a5.bindPopup(popup_eb46741cae2685a4bb0fd44e7400a320)
+        ;
+
+        
+    
+    
+            circle_marker_ee4f293b10be4d008c7d4c6edf76d2a5.bindTooltip(
+                `<div>
+                     <b>PORE</b><br>👥 367 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b6535801c85f1eac604bedc634462d9f = L.circleMarker(
+                [5.2333, -72.7667],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_2f09f1490eca9e469c697de2f90cf8f2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5c5e683a1024af877e585b5361edefe2 = $(`<div id="html_5c5e683a1024af877e585b5361edefe2" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #27ae60; padding-bottom: 8px; text-align: center;">                 📍 RECETOR             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>141</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>113</b></td>                     <td style="text-align: right; padding: 4px;">(80%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>28</b></td>                     <td style="text-align: right; padding: 4px;">(20%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">61</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>97</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(68.8%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>40</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(28.4%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>4</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(2.8%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_2f09f1490eca9e469c697de2f90cf8f2.setContent(html_5c5e683a1024af877e585b5361edefe2);
+            
+        
+
+        circle_marker_b6535801c85f1eac604bedc634462d9f.bindPopup(popup_2f09f1490eca9e469c697de2f90cf8f2)
+        ;
+
+        
+    
+    
+            circle_marker_b6535801c85f1eac604bedc634462d9f.bindTooltip(
+                `<div>
+                     <b>RECETOR</b><br>👥 141 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_88d08a2768f5855c608575caf67bb536 = L.circleMarker(
+                [4.85, -73.0333],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_6db42f39179058e424aa9311b53205bc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c3af061e91180e7db7675e115fcb7dfb = $(`<div id="html_c3af061e91180e7db7675e115fcb7dfb" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #e74c3c; padding-bottom: 8px; text-align: center;">                 📍 SABANALARGA             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>265</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>166</b></td>                     <td style="text-align: right; padding: 4px;">(63%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>89</b></td>                     <td style="text-align: right; padding: 4px;">(34%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">35</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>135</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(50.9%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>51</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(19.2%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>79</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(29.8%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_6db42f39179058e424aa9311b53205bc.setContent(html_c3af061e91180e7db7675e115fcb7dfb);
+            
+        
+
+        circle_marker_88d08a2768f5855c608575caf67bb536.bindPopup(popup_6db42f39179058e424aa9311b53205bc)
+        ;
+
+        
+    
+    
+            circle_marker_88d08a2768f5855c608575caf67bb536.bindTooltip(
+                `<div>
+                     <b>SABANALARGA</b><br>👥 265 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c9f540e72f67c64a469f5b145437781d = L.circleMarker(
+                [6.0833, -72.2333],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_a3a6e1073cb7499547d14d4ef4e427c4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d62ebd0ff43104ff2646144617cdf3ce = $(`<div id="html_d62ebd0ff43104ff2646144617cdf3ce" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #27ae60; padding-bottom: 8px; text-align: center;">                 📍 SÁCAMA             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>117</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>101</b></td>                     <td style="text-align: right; padding: 4px;">(86%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>16</b></td>                     <td style="text-align: right; padding: 4px;">(14%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">84</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>88</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(75.2%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>26</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(22.2%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>3</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(2.6%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_a3a6e1073cb7499547d14d4ef4e427c4.setContent(html_d62ebd0ff43104ff2646144617cdf3ce);
+            
+        
+
+        circle_marker_c9f540e72f67c64a469f5b145437781d.bindPopup(popup_a3a6e1073cb7499547d14d4ef4e427c4)
+        ;
+
+        
+    
+    
+            circle_marker_c9f540e72f67c64a469f5b145437781d.bindTooltip(
+                `<div>
+                     <b>SÁCAMA</b><br>👥 117 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5129020ed1b55145d1d394534abe2886 = L.circleMarker(
+                [5.4167, -71.7333],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_b69b70845a8c243cb49bdf9dc59bef40 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0c71a5554b53a64d280ba3e32e18c5c0 = $(`<div id="html_0c71a5554b53a64d280ba3e32e18c5c0" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #f39c12; padding-bottom: 8px; text-align: center;">                 📍 SAN LUIS DE PALENQUE             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>278</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>229</b></td>                     <td style="text-align: right; padding: 4px;">(82%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>46</b></td>                     <td style="text-align: right; padding: 4px;">(17%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">83</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>167</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(60.1%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>101</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(36.3%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>10</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(3.6%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_b69b70845a8c243cb49bdf9dc59bef40.setContent(html_0c71a5554b53a64d280ba3e32e18c5c0);
+            
+        
+
+        circle_marker_5129020ed1b55145d1d394534abe2886.bindPopup(popup_b69b70845a8c243cb49bdf9dc59bef40)
+        ;
+
+        
+    
+    
+            circle_marker_5129020ed1b55145d1d394534abe2886.bindTooltip(
+                `<div>
+                     <b>SAN LUIS DE PALENQUE</b><br>👥 278 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7dfd3b2bd73c5509744ca3ba7d57c7a7 = L.circleMarker(
+                [5.8333, -72.1667],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_0b20304c424980e68beabea659139069 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5014678ee0e6d5a6ecf69a880f57791e = $(`<div id="html_5014678ee0e6d5a6ecf69a880f57791e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #27ae60; padding-bottom: 8px; text-align: center;">                 📍 TÁMARA             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>324</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>214</b></td>                     <td style="text-align: right; padding: 4px;">(66%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>110</b></td>                     <td style="text-align: right; padding: 4px;">(34%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">108</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>210</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(64.8%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>111</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(34.3%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>3</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(0.9%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_0b20304c424980e68beabea659139069.setContent(html_5014678ee0e6d5a6ecf69a880f57791e);
+            
+        
+
+        circle_marker_7dfd3b2bd73c5509744ca3ba7d57c7a7.bindPopup(popup_0b20304c424980e68beabea659139069)
+        ;
+
+        
+    
+    
+            circle_marker_7dfd3b2bd73c5509744ca3ba7d57c7a7.bindTooltip(
+                `<div>
+                     <b>TÁMARA</b><br>👥 324 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a2164624ec90ad64c335611944aa7dc1 = L.circleMarker(
+                [5.0167, -72.75],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_fce2f36b5a8267ef49e973cf91c6aa12 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_48d9bd7fe2032813698969a7ce502c31 = $(`<div id="html_48d9bd7fe2032813698969a7ce502c31" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #e74c3c; padding-bottom: 8px; text-align: center;">                 📍 TAURAMENA             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>925</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>512</b></td>                     <td style="text-align: right; padding: 4px;">(55%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>376</b></td>                     <td style="text-align: right; padding: 4px;">(41%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">135</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>462</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(49.9%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>213</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(23.0%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>250</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(27.0%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_fce2f36b5a8267ef49e973cf91c6aa12.setContent(html_48d9bd7fe2032813698969a7ce502c31);
+            
+        
+
+        circle_marker_a2164624ec90ad64c335611944aa7dc1.bindPopup(popup_fce2f36b5a8267ef49e973cf91c6aa12)
+        ;
+
+        
+    
+    
+            circle_marker_a2164624ec90ad64c335611944aa7dc1.bindTooltip(
+                `<div>
+                     <b>TAURAMENA</b><br>👥 925 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23b607b2bdbe2cd54ef6d6a2fa54a2a1 = L.circleMarker(
+                [5.4333, -71.25],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_d429307d3caf7e5d65a5b23bbdebbeec = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_538601c8a33cc9f1c4b879ab7d6fd92a = $(`<div id="html_538601c8a33cc9f1c4b879ab7d6fd92a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #f39c12; padding-bottom: 8px; text-align: center;">                 📍 TRINIDAD             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>290</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>219</b></td>                     <td style="text-align: right; padding: 4px;">(76%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>70</b></td>                     <td style="text-align: right; padding: 4px;">(24%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">103</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>167</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(57.6%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>117</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(40.3%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>6</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(2.1%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_d429307d3caf7e5d65a5b23bbdebbeec.setContent(html_538601c8a33cc9f1c4b879ab7d6fd92a);
+            
+        
+
+        circle_marker_23b607b2bdbe2cd54ef6d6a2fa54a2a1.bindPopup(popup_d429307d3caf7e5d65a5b23bbdebbeec)
+        ;
+
+        
+    
+    
+            circle_marker_23b607b2bdbe2cd54ef6d6a2fa54a2a1.bindTooltip(
+                `<div>
+                     <b>TRINIDAD</b><br>👥 290 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_084973049f07310d0ca0a3e9bc32c023 = L.circleMarker(
+                [4.6167, -72.9333],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.868200387013546, "stroke": true, "weight": 3}
+            ).addTo(map_8b9fa020be1c9bf414a11de446548499);
+        
+    
+        var popup_d8ec52995b98a9e612241b64e29831f9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c02d1900a03f111b4c9e0909872c96bd = $(`<div id="html_c02d1900a03f111b4c9e0909872c96bd" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; padding: 5px;">             <h3 style="margin: 0 0 10px 0; color: #2c3e50; border-bottom: 3px solid #e74c3c; padding-bottom: 8px; text-align: center;">                 📍 VILLANUEVA             </h3>                          <div style="background: #ecf0f1; padding: 8px; border-radius: 5px; margin-bottom: 10px;">                 <table style="width: 100%; font-size: 14px;">                     <tr>                         <td><b>👥 Total Usuarios:</b></td>                         <td style="text-align: right; font-size: 16px; color: #2980b9;"><b>1,330</b></td>                     </tr>                 </table>             </div>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #16a085; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🌍 DISTRIBUCIÓN POR ZONA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🌾 Rural</td>                     <td style="text-align: right; padding: 4px;"><b>596</b></td>                     <td style="text-align: right; padding: 4px;">(45%)</td>                 </tr>                 <tr style="background: #d6eaf8;">                     <td style="padding: 4px;">🏙️ Urbano</td>                     <td style="text-align: right; padding: 4px;"><b>585</b></td>                     <td style="text-align: right; padding: 4px;">(44%)</td>                 </tr>             </table>                          <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 10px;">                 <tr style="background: #3498db; color: white;">                     <td colspan="2" style="padding: 5px; text-align: center;"><b>📋 ATENCIONES MÉDICAS (CITAS)</b></td>                 </tr>                 <tr style="background: #eaf2f8;">                     <td style="padding: 4px;">Total Atenciones Reg.:</td>                     <td style="text-align: right; padding: 4px; font-weight: bold; color: #2980b9;">222</td>                 </tr>             </table>              <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background: #9b59b6; color: white;">                     <td colspan="3" style="padding: 5px; text-align: center;"><b>🏥 CLASIFICACIÓN RIA</b></td>                 </tr>                 <tr style="background: #d5f5e3;">                     <td style="padding: 4px;">🟢 Riesgo Bajo:</td>                     <td style="text-align: right; padding: 4px;"><b>456</b></td>                     <td style="text-align: right; padding: 4px; color: #27ae60;">(34.3%)</td>                 </tr>                 <tr style="background: #fdebd0;">                     <td style="padding: 4px;">🟡 Riesgo Moderado:</td>                     <td style="text-align: right; padding: 4px;"><b>244</b></td>                     <td style="text-align: right; padding: 4px; color: #f39c12;">(18.3%)</td>                 </tr>                 <tr style="background: #fadbd8;">                     <td style="padding: 4px;">🔴 Riesgo Alto (+Muy Alto):</td>                     <td style="text-align: right; padding: 4px;"><b>630</b></td>                     <td style="text-align: right; padding: 4px; color: #e74c3c;">(47.4%)</td>                 </tr>             </table>         </div>         </div>`)[0];
+                popup_d8ec52995b98a9e612241b64e29831f9.setContent(html_c02d1900a03f111b4c9e0909872c96bd);
+            
+        
+
+        circle_marker_084973049f07310d0ca0a3e9bc32c023.bindPopup(popup_d8ec52995b98a9e612241b64e29831f9)
+        ;
+
+        
+    
+    
+            circle_marker_084973049f07310d0ca0a3e9bc32c023.bindTooltip(
+                `<div>
+                     <b>VILLANUEVA</b><br>👥 1,330 usuarios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var tile_layer_7b16c79d70f3e81c0898c0246d4f4e4a = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_110b41f4cc53405fbe2f18197ec6367a = new L.Control.MiniMap(
+                tile_layer_7b16c79d70f3e81c0898c0246d4f4e4a,
+                {
+  "position": "bottomleft",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": true,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_8b9fa020be1c9bf414a11de446548499.addControl(mini_map_110b41f4cc53405fbe2f18197ec6367a);
+        
+</script>
+</html>
